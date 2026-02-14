@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Özel Bir Çiçek</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #1a1a2e; /* Koyu romantik bir arka plan */
+            overflow: hidden; /* Taşmaları engelle */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ffffff;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .plant-animation {
+            width: 150px;
+            height: 200px; /* Bitkinin maksimum yüksekliği */
+            position: relative;
+            margin: 0 auto;
+            transform-origin: bottom center;
+            animation: growPlant 8s forwards; /* Bitkinin büyüme animasyonu */
+            animation-delay: 1s; /* Sayfa yüklendikten 1 saniye sonra başla */
+            opacity: 0; /* Başlangıçta görünmez */
+        }
+
+        /* Toprak */
+        .soil {
+            width: 200px;
+            height: 50px;
+            background: linear-gradient(to bottom, #5a3c2a, #422d1e);
+            border-radius: 50% / 100% 100% 0 0; /* Yarım daire toprak görünümü */
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Tohum */
+        .seed {
+            width: 15px;
+            height: 15px;
+            background-color: #8B4513; /* Kahverengi */
+            border-radius: 50%;
+            position: absolute;
+            bottom: 45px; /* Toprağın biraz üstünde */
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            z-index: 6;
+            animation: seedAppear 1s forwards, crackSeed 1s forwards 1s; /* Ortaya çıkma ve çatlama */
+            animation-delay: 0.5s;
+        }
+
+        /* Filiz */
+        .stem {
+            width: 5px;
+            height: 0; /* Başlangıçta yok */
+            background-color: #4CAF50; /* Yeşil */
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 7;
+            border-radius: 2.5px 2.5px 0 0;
+            opacity: 0;
+            animation: growStem 2s forwards 2.5s; /* Filizin büyüme animasyonu */
+        }
+
+        /* Çiçek */
+        .flower {
+            width: 0; /* Başlangıçta yok */
+            height: 0;
+            position: absolute;
+            top: 0; /* Gövdenin tepesinde */
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 8;
+            opacity: 0;
+            animation: bloomFlower 3s forwards 5s; /* Çiçeğin açma animasyonu */
+        }
+
+        .flower::before, .flower::after {
+            content: '';
+            position: absolute;
+            width: 0; height: 0;
+            background-color: #FF69B4; /* Pembe */
+            border-radius: 50%;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 15px #FF69B4, 0 0 30px #FFC0CB;
+            opacity: 0;
+            animation: petalExpand 2.5s forwards 5.5s; /* Taç yaprakların genişlemesi */
+        }
+        .flower::after {
+            background-color: #FFD700; /* Sarı merkez */
+            width: 0; height: 0;
+            box-shadow: 0 0 10px #FFD700;
+            animation: centerBloom 2.5s forwards 6s;
+        }
+
+        /* Mesaj */
+        .message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.8em;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+            color: #fff;
+            opacity: 0;
+            animation: fadeInMessage 2s forwards 7.5s; /* Mesajın görünmesi */
+            white-space: nowrap; /* Mesajın tek satırda kalması */
+        }
+
+        /* Animasyon Keyframesleri */
+        @keyframes seedAppear {
+            0% { transform: translateX(-50%) scale(0); }
+            100% { transform: translateX(-50%) scale(1); opacity: 1;}
+        }
+
+        @keyframes crackSeed {
+            0% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.1); background-color: #a0522d; }
+            100% { transform: translateX(-50%) scale(0); opacity: 0; } /* Tohum kaybolur */
+        }
+
+        @keyframes growStem {
+            0% { height: 0; opacity: 1;}
+            100% { height: 100px; opacity: 1;} /* Filiz boyu */
+        }
+
+        @keyframes bloomFlower {
+            0% { width: 0; height: 0; opacity: 1; }
+            100% { width: 100px; height: 100px; opacity: 1;}
+        }
+
+        @keyframes petalExpand {
+            0% { width: 0; height: 0; opacity: 0; }
+            20% { opacity: 1; }
+            100% { width: 100px; height: 100px; opacity: 1; }
+        }
+        @keyframes centerBloom {
+            0% { width: 0; height: 0; opacity: 0; }
+            20% { opacity: 1; }
+            100% { width: 40px; height: 40px; opacity: 1; }
+        }
+
+        @keyframes fadeInMessage {
+            0% { opacity: 0; transform: translate(-50%, -40%); }
+            100% { opacity: 1; transform: translate(-50%, -50%); }
+        }
+
+        @keyframes growPlant {
+            0% { transform: translateY(50px) scale(0.5); opacity: 0;}
+            10% { opacity: 1; }
+            100% { transform: translateY(0) scale(1); opacity: 1;}
+        }
+
+        /* Küçük mesaj */
+        .hint-message {
+            position: absolute;
+            bottom: 20px;
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.7);
+            opacity: 0;
+            animation: fadeInMessage 2s forwards 9.5s;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="plant-animation">
+            <div class="soil"></div>
+            <div class="seed"></div>
+            <div class="stem"></div>
+            <div class="flower">
+                <div class="message">
+                    seni coook seviyorum zapsalkedy,<br> İyi ki Varsın bitaneem sevgililer günün kutlu olsun!!
+                </div>
+            </div>
+        </div>
+        <div class="hint-message">
+            yaptiklarim icin coook ozurdilerim 
+        </div>
+    </div>
+</body>
+</html>
